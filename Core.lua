@@ -200,6 +200,12 @@ local function SkinFlat(b)
     end
     if R(b, "cooldown") and icon then b.cooldown:ClearAllPoints(); b.cooldown:SetAllPoints(icon) end
     if R(b, "Border") then b.Border:SetAlpha(0) end   -- equipped item border
+    -- glows the game draws for its own 45-px button (red auto-attack flash, proc glow, new action...): fitted to
+    -- the icon, or they stood out past a smaller button
+    for _, k in ipairs({ "Flash", "NewActionTexture", "SpellHighlightTexture", "AutoCastable", "AutoCastOverlay" }) do
+        local t = R(b, k)
+        if t and t.ClearAllPoints then t:ClearAllPoints(); t:SetPoint("TOPLEFT", 1, -1); t:SetPoint("BOTTOMRIGHT", -1, 1) end
+    end
 end
 
 -- BLIZZARD style: the game's button art is drawn for its own button size (45 px on this client) and anchored to the
