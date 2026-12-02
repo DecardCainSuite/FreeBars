@@ -244,6 +244,10 @@ local function Build()
     end)
     bI:SetPoint("LEFT", bX, "RIGHT", 8, 0)
     kit:Hint(p, "Export gives one line of text to paste on another character or account. Import creates a profile from it and selects it.", RX, y(2), COLW)
+    kit:Caption(p, "Presets", RX, y(4) - 4)
+    local bL = kit:Button(p, "Apply FreeUI", 150, false, function() ns.ApplyPreset("freeui"); kit:Refresh() end)
+    bL:SetPoint("TOPLEFT", RX, y(5) - 4)
+    kit:Hint(p, "Bars, sizes, places and texts of the ElvUI profile FreeUI Main 4.27 (same action pages, so your spells stay). Replaces the bars of this profile: make a new profile first to keep yours.", RX, y(6), COLW)
 
     -- ------------------------------------------------ footer
     local reset

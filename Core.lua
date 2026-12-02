@@ -118,6 +118,14 @@ local pending = false
 local unlocked = false
 function ns.IsUnlocked() return unlocked end
 
+local function TextPos(point, x, y, defPoint, defX, defY)
+    if not point then return { anchor = defPoint, relAnchor = defPoint, offsetX = defX, offsetY = defY } end
+    return { anchor = point, relAnchor = point, offsetX = x or 0, offsetY = y or 0 }
+end
+local function Justify(point)
+    return point:find("LEFT") and "LEFT" or (point:find("RIGHT") and "RIGHT" or "CENTER")
+end
+
 local function ButtonConfig(i, b)
     local c, g = ns.Bar(i), ns.Global()
     local info = ns.BARS[i]
@@ -130,8 +138,9 @@ local function ButtonConfig(i, b)
         keyBoundTarget = (info.bind and b) and (info.bind .. b) or false,
         hideElements = { hotkey = not c.hotkey, macro = not c.macro, count = not c.count, equipped = (g.style == "FLAT") },
         text = {
-            hotkey = { font = { font = font, size = g.fontSize, flags = flags }, position = { anchor = "TOPRIGHT", relAnchor = "TOPRIGHT", offsetX = -2, offsetY = -3 }, justifyH = "RIGHT" },
-            count = { font = { font = font, size = g.fontSize + 1, flags = flags }, position = { anchor = "BOTTOMRIGHT", relAnchor = "BOTTOMRIGHT", offsetX = -2, offsetY = 3 }, justifyH = "RIGHT" },
+            -- place and size of the key and count texts: General settings, or the usual top right / bottom right
+            hotkey = { font = { font = font, size = g.hotkeySize or g.fontSize, flags = flags }, position = TextPos(g.hotkeyPoint, g.hotkeyX, g.hotkeyY, "TOPRIGHT", -2, -3), justifyH = Justify(g.hotkeyPoint or "TOPRIGHT") },
+            count = { font = { font = font, size = g.countSize or (g.fontSize + 1), flags = flags }, position = TextPos(g.countPoint, g.countX, g.countY, "BOTTOMRIGHT", -2, 3), justifyH = Justify(g.countPoint or "BOTTOMRIGHT") },
             macro = { font = { font = font, size = math.max(8, g.fontSize - 2), flags = flags }, position = { anchor = "BOTTOM", relAnchor = "BOTTOM", offsetX = 0, offsetY = 2 }, justifyH = "CENTER" },
         },
     }
@@ -595,12 +604,63 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     end
 end)
 
+-- ------------------------------------------------------------ presets
+-- "FreeUI": the action bars of the ElvUI profile "FreeUI Main 4.27" (ElvUI 16.01, UI scale 0.5333).
+-- Each ElvUI bar goes to the Free Bars bar that shows the same action page, so every spell stays on its key:
+-- ElvUI bar 1 (page 1) = bar 1, bar 2 (page 2) = bar 6, bar 3 (page 3) = bar 4, bar 4 (page 4) = bar 5,
+-- bar 5 (page 5) = bar 3, bar 6 (page 6) = bar 2. Places use the same screen anchors as the ElvUI movers.
+local function PresetBar(t)
+    local d = {
+        enable = true, buttons = 12, perRow = 12, size = 29, height = 0, spacing = 1, point = "BOTTOMLEFT",
+        layout = "GRID", backdrop = false, backdropPad = 0, scale = 1, alpha = 1, mouseover = false, fadeAlpha = 0,
+        showGrid = true, hotkey = true, macro = false, count = true,
+        emptyColor = { 0.06, 0.06, 0.06, 0.8 },
+        visibility = "[vehicleui][overridebar] hide; show",
+    }
+    for k, v in pairs(t) do d[k] = v end
+    return d
+end
+ns.PRESETS = {
+    { key = "freeui", label = "FreeUI Main 4.27", apply = function()
+        local g = ns.Global()
+        g.style = "FLAT"
+        g.font, g.fontSize, g.outline = "EXPRESSWAY", 11, "OUTLINE"
+        g.hotkeyPoint, g.hotkeyX, g.hotkeyY, g.hotkeySize = "TOP", 1, -1, 11
+        g.countPoint, g.countX, g.countY, g.countSize = "BOTTOM", 1, 1, 11
+        g.rangeColor = true
+        local bars = ns.Profile().bars
+        bars[1] = PresetBar({ pos = { "BOTTOM", 0, 115 }, visibility = "show" })
+        bars[6] = PresetBar({ pos = { "BOTTOM", 0, 85 } })
+        bars[4] = PresetBar({ pos = { "BOTTOM", 0, 55 } })
+        bars[5] = PresetBar({ buttons = 8, perRow = 1, size = 28, point = "BOTTOMRIGHT", pos = { "BOTTOMLEFT", 546, 1 } })
+        bars[3] = PresetBar({ perRow = 3, pos = { "BOTTOM", -226, 19 } })
+        bars[2] = PresetBar({ perRow = 3, pos = { "BOTTOM", 226, 19 } })
+        for i = 1, 6 do Fill(bars[i], BarDefaults(i)) end     -- arc settings etc. keep their usual values
+        for i = 7, 9 do bars[i].enable = false end
+    end },
+}
+function ns.ApplyPreset(key)
+    if InCombatLockdown() then ns.Print("presets cannot be applied in combat."); return false end
+    for _, pr in ipairs(ns.PRESETS) do
+        if pr.key == key and prof then
+            pr.apply()
+            ns.UpdateAll()
+            if ns.OnChanged then ns.OnChanged() end
+            ns.Print("preset \"" .. pr.label .. "\" applied.")
+            return true
+        end
+    end
+    return false
+end
+
 -- ------------------------------------------------------------ slash
 SLASH_FREEBARS1 = "/fb"
 SLASH_FREEBARS2 = "/freebars"
 SlashCmdList.FREEBARS = function(msg)
     msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
     if msg == "unlock" or msg == "lock" or msg == "move" then ns.SetUnlocked(not unlocked)
-    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars.")
+    elseif msg:match("^preset") then
+        if not ns.ApplyPreset(msg:match("^preset%s+(%S+)") or "freeui") then ns.Print("unknown preset. Try /fb preset freeui") end
+    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars, /fb preset freeui = FreeUI bars.")
     elseif ns.ToggleConfig then ns.ToggleConfig() end
 end
