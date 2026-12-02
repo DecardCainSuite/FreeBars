@@ -190,7 +190,9 @@ local function Build()
     kit:Hint(p, "Hiding the game's bars and the button style apply after a reload (button below). The pet and stance bars of the game stay.", LX, y(9), COLW)
 
     kit:Caption(p, "Key bindings", RX, 0)
-    kit:Hint(p, "Bars 1 to 5 (and 7 to 9, when the game has Action Bars 5 to 7) use the game's own bindings (Key Bindings in the game menu). Bars 6 to 9 also have their own lines under AddOns > Free Bars.", RX, -22, COLW)
+    local kb = kit:Button(p, "Bind keys on the bars", 200, true, function() if ns.KeyBindMode then ns.KeyBindMode(true) end end)
+    kb:SetPoint("TOPLEFT", RX, -22); kit:Flow(kb, "TOPLEFT", RX, -22)
+    kit:Hint(p, "Or /fb kb: hover a button, press a key (Esc clears). Bars 1 to 5 (and 7 to 9) use the game's own lines, so the keys also show in the game's Key Bindings; bars 6 to 9 have their own lines under AddOns > Free Bars.", RX, -56, COLW)
     kit:Caption(p, "Bar 1 paging (advanced)", RX, y(3) - 4)
     local pg = kit:InputBox(p, COLW, 26)
     pg:SetPoint("TOPLEFT", RX, y(4) - 4)
@@ -262,8 +264,15 @@ local function Build()
         end
     end)
     reset:SetPoint("LEFT", PAD, 0)
-    local reload = kit:Button(footer, "Reload to apply", 140, false, function() ReloadUI() end)
+    local reload = kit:Button(footer, "Reload to apply", 140, false, function() end)
     reload:SetPoint("LEFT", reset, "RIGHT", 8, 0)
+    -- ReloadUI() is protected on WoW Forever: a secure macro button (/reload) sits over ours
+    if not InCombatLockdown() then
+        local sec = CreateFrame("Button", nil, reload, "SecureActionButtonTemplate")
+        sec:SetAllPoints(reload); sec:SetFrameLevel(reload:GetFrameLevel() + 5)
+        sec:SetAttribute("type", "macro"); sec:SetAttribute("macrotext", "/reload")
+        sec:RegisterForClicks("AnyUp", "AnyDown")
+    end
     local lock = kit:Button(footer, "Unlock", 120, true, function() ns.SetUnlocked(not ns.IsUnlocked()) end)
     lock:SetPoint("RIGHT", -PAD, 0)
     kit:OnRefresh(function()
@@ -271,6 +280,7 @@ local function Build()
         reset.armed = nil; reset.label:SetText("Reset bar")
         reload:SetShown(needReload)
         lock.label:SetText(ns.IsUnlocked() and "Lock" or "Unlock")
+        kb.label:SetText(ns.IsKeyBindMode and ns.IsKeyBindMode() and "Binding keys..." or "Bind keys on the bars")
     end)
 end
 

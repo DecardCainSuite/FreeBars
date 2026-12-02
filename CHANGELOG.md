@@ -1,3 +1,10 @@
+## Free Bars 1.5.0
+
+- **Key binding mode**: `/fb kb` or "Bind keys on the bars" in the options. Hover a button and press a key (Shift, Ctrl, Alt, mouse buttons and the wheel work too); Esc clears the button. Done saves, Cancel puts everything back.
+- **FreeUI preset**: the action bars of the ElvUI profile "FreeUI Main 4.27" in one click (`/fb preset freeui`).
+- "Reload to apply" works again on WoW Forever (the game no longer lets addons reload the interface directly).
+- Shared libraries updated.
+
 ## Free Bars 1.4.2
 
 - Shared interface library updated (scroll bar and check boxes in drop-down lists).

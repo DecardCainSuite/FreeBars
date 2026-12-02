@@ -133,7 +133,7 @@ local function ButtonConfig(i, b)
     local flags = LFM and LFM:Flags(g.outline) or (g.outline == "NONE" and "" or g.outline)
     return {
         outOfRangeColoring = g.rangeColor and "button" or "none",
-        showGrid = (c.showGrid or unlocked) and true or false,
+        showGrid = (c.showGrid or unlocked or ns.keyBindGrid) and true or false,
         clickOnDown = g.keyDown,
         keyBoundTarget = (info.bind and b) and (info.bind .. b) or false,
         hideElements = { hotkey = not c.hotkey, macro = not c.macro, count = not c.count, equipped = (g.style == "FLAT") },
@@ -661,6 +661,7 @@ SlashCmdList.FREEBARS = function(msg)
     if msg == "unlock" or msg == "lock" or msg == "move" then ns.SetUnlocked(not unlocked)
     elseif msg:match("^preset") then
         if not ns.ApplyPreset(msg:match("^preset%s+(%S+)") or "freeui") then ns.Print("unknown preset. Try /fb preset freeui") end
-    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars, /fb preset freeui = FreeUI bars.")
+    elseif msg == "kb" or msg == "bind" or msg == "keys" then if ns.KeyBindMode then ns.KeyBindMode() end
+    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars, /fb kb = key bindings, /fb preset freeui = FreeUI bars.")
     elseif ns.ToggleConfig then ns.ToggleConfig() end
 end
