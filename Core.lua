@@ -202,6 +202,27 @@ local function SkinFlat(b)
     if R(b, "Border") then b.Border:SetAlpha(0) end   -- equipped item border
 end
 
+-- BLIZZARD style: the game's button art is drawn for its own button size (45 px on this client) and anchored to the
+-- top left corner, so on a smaller or bigger button the frame, the mask and the glows stood off to one side.
+-- Every piece is stretched to the button instead (the art scales with it).
+local BLIZZ_PARTS = { "icon", "Icon", "IconMask", "SlotBackground", "SlotArt", "NormalTexture", "PushedTexture",
+                      "HighlightTexture", "CheckedTexture", "Flash", "NewActionTexture", "SpellHighlightTexture",
+                      "AutoCastable", "Border" }
+local function SkinBlizzard(b)
+    if b.fbSkinned then return end
+    b.fbSkinned = true
+    local function fit(t)
+        if type(t) == "table" and t.ClearAllPoints and t.SetAllPoints then t:ClearAllPoints(); t:SetAllPoints(b) end
+    end
+    for _, k in ipairs(BLIZZ_PARTS) do fit(b[k]) end
+    if b.GetNormalTexture then fit(b:GetNormalTexture()) end
+    if b.GetPushedTexture then fit(b:GetPushedTexture()) end
+    if b.GetHighlightTexture then fit(b:GetHighlightTexture()) end
+    if b.GetCheckedTexture then fit(b:GetCheckedTexture()) end
+    fit(R(b, "cooldown"))
+end
+ns.SkinBlizzard = SkinBlizzard
+
 local function CreateBar(i)
     local info = ns.BARS[i]
     local holder = CreateFrame("Frame", "FreeBarsBar" .. i .. "Holder", UIParent)
@@ -222,7 +243,7 @@ local function CreateBar(i)
         local btn = LAB:CreateButton(b, "FreeBarsBar" .. i .. "Button" .. b, h, ButtonConfig(i, b))
         for k = 1, 18 do btn:SetState(k, "action", (k - 1) * 12 + b) end
         btn.fbBar = i
-        if flat then SkinFlat(btn) end
+        if flat then SkinFlat(btn) else SkinBlizzard(btn) end
         h.buttons[b] = btn
     end
     bars[i] = h
