@@ -632,10 +632,10 @@ ev:SetScript("OnEvent", function(self, event, arg1)
 end)
 
 -- ------------------------------------------------------------ presets
--- "FreeUI": the action bars of the ElvUI profile "FreeUI Main 4.27" (ElvUI 16.01, UI scale 0.5333).
--- Each ElvUI bar goes to the Free Bars bar that shows the same action page, so every spell stays on its key:
--- ElvUI bar 1 (page 1) = bar 1, bar 2 (page 2) = bar 6, bar 3 (page 3) = bar 4, bar 4 (page 4) = bar 5,
--- bar 5 (page 5) = bar 3, bar 6 (page 6) = bar 2. Places use the same screen anchors as the ElvUI movers.
+-- "Free UI": the bars of the Free UI layout (pixel-perfect scale). Each bar keeps the action page it shows in
+-- ElvUI, so a player coming from ElvUI keeps every spell on its key: ElvUI bar 1 (page 1) = bar 1, bar 2 (page 2)
+-- = bar 6, bar 3 (page 3) = bar 4, bar 4 (page 4) = bar 5, bar 5 (page 5) = bar 3, bar 6 (page 6) = bar 2.
+-- Three rows of 12 at the bottom centre, two 3 x 4 grids beside them, bar 5 upright.
 local function PresetBar(t)
     local d = {
         enable = true, buttons = 12, perRow = 12, size = 29, height = 0, spacing = 1, point = "BOTTOMLEFT",
@@ -648,7 +648,7 @@ local function PresetBar(t)
     return d
 end
 ns.PRESETS = {
-    { key = "freeui", label = "FreeUI Main 4.27", apply = function()
+    { key = "freeui", label = "Free UI", apply = function()
         local g = ns.Global()
         g.style = "FLAT"
         g.font, g.fontSize, g.outline = "EXPRESSWAY", 11, "OUTLINE"
@@ -689,6 +689,29 @@ SlashCmdList.FREEBARS = function(msg)
     elseif msg:match("^preset") then
         if not ns.ApplyPreset(msg:match("^preset%s+(%S+)") or "freeui") then ns.Print("unknown preset. Try /fb preset freeui") end
     elseif msg == "kb" or msg == "bind" or msg == "keys" then if ns.KeyBindMode then ns.KeyBindMode() end
-    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars, /fb kb = key bindings, /fb preset freeui = FreeUI bars.")
+    elseif msg == "help" or msg == "?" then ns.Print("/fb = options, /fb unlock = move the bars, /fb kb = key bindings, /fb preset freeui = the Free UI bars.")
     elseif ns.ToggleConfig then ns.ToggleConfig() end
+end
+
+-- Free UI layout: the "Free UI" bars in a profile of the same name, at the places of this screen's layout
+-- (keys AB:bar1..6); bar 5 stands as tall as the chat beside it.
+local LFL = LibStub("LibFreeLayout-1.0", true)
+if LFL and LFL.RegisterApplier then
+    LFL:RegisterApplier(ADDON, function(layout)
+        if InCombatLockdown() then error("in combat") end
+        if ns.profiles then ns.profiles:Set("Free UI", ns.profiles:Current()) end
+        ns.ApplyPreset("freeui")
+        local bars = ns.Profile().bars
+        for i = 1, 6 do
+            local e = layout["AB:bar" .. i]
+            if e and bars[i] then
+                bars[i].pos = { e.point, e.x, e.y }
+                if i == 5 then
+                    local sp = bars[5].spacing or 1
+                    bars[5].size = math.max(16, math.floor((e.h - 7 * sp) / 8))
+                end
+            end
+        end
+        if ns.UpdateAll then ns.UpdateAll() end
+    end)
 end

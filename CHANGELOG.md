@@ -1,7 +1,7 @@
 ## Free Bars 1.5.0
 
 - **Key binding mode**: `/fb kb` or "Bind keys on the bars" in the options. Hover a button and press a key (Shift, Ctrl, Alt, mouse buttons and the wheel work too); Esc clears the button. Done saves, Cancel puts everything back.
-- **FreeUI preset**: the action bars of the ElvUI profile "FreeUI Main 4.27" in one click (`/fb preset freeui`).
+- **Free UI bars** preset: three rows at the bottom centre, two 3 x 4 grids beside them, an upright bar (`/fb preset freeui`); same action pages as ElvUI, so spells stay on their keys. Free UI puts the bars of its layout in place in one go.
 - Flat style: the red auto-attack flash and the other glows of the game now fit the button (they stood out past it).
 - Blizzard style: the button frame, mask and glows now fit buttons of any size (they stood off to one side on buttons smaller or bigger than the game's).
 - "Reload to apply" works again on WoW Forever (the game no longer lets addons reload the interface directly).
