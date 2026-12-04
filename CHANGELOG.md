@@ -1,3 +1,7 @@
+## Free Bars 1.5.1
+
+- **Free UI bars**: bar 5 is now a fourth row of 12 under bar 4 (it stood upright beside the chat); bars 3 and 2 line up with the four rows, top and bottom, a little further from the centre. Apply again with `/fb preset freeui` or Free UI's setup.
+
 ## Free Bars 1.5.0
 
 - **Options window**: the bar cards stay on top, with a side list under them (size and layout, grid and arc, look, texts; general pages for the General card); one column, every control aligned.

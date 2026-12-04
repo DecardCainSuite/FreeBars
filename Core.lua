@@ -635,7 +635,8 @@ end)
 -- "Free UI": the bars of the Free UI layout (pixel-perfect scale). Each bar keeps the action page it shows in
 -- ElvUI, so a player coming from ElvUI keeps every spell on its key: ElvUI bar 1 (page 1) = bar 1, bar 2 (page 2)
 -- = bar 6, bar 3 (page 3) = bar 4, bar 4 (page 4) = bar 5, bar 5 (page 5) = bar 3, bar 6 (page 6) = bar 2.
--- Three rows of 12 at the bottom centre, two 3 x 4 grids beside them, bar 5 upright.
+-- Four rows of 12 at the bottom centre (1.5.1: bar 5 is the fourth, under bar 4; it stood upright beside the chat),
+-- two 3 x 4 grids beside them, their tops and bottoms aligned with the rows, a little further from the centre.
 local function PresetBar(t)
     local d = {
         enable = true, buttons = 12, perRow = 12, size = 29, height = 0, spacing = 1, point = "BOTTOMLEFT",
@@ -659,9 +660,12 @@ ns.PRESETS = {
         bars[1] = PresetBar({ pos = { "BOTTOM", 0, 115 }, visibility = "show" })
         bars[6] = PresetBar({ pos = { "BOTTOM", 0, 85 } })
         bars[4] = PresetBar({ pos = { "BOTTOM", 0, 55 } })
-        bars[5] = PresetBar({ buttons = 8, perRow = 1, size = 28, point = "BOTTOMRIGHT", pos = { "BOTTOMLEFT", 546, 1 } })
-        bars[3] = PresetBar({ perRow = 3, pos = { "BOTTOM", -226, 19 } })
-        bars[2] = PresetBar({ perRow = 3, pos = { "BOTTOM", 226, 19 } })
+        -- bars[5] = PresetBar({ buttons = 8, perRow = 1, size = 28, point = "BOTTOMRIGHT", pos = { "BOTTOMLEFT", 546, 1 } })   -- 1.5.0
+        -- bars[3] = PresetBar({ perRow = 3, pos = { "BOTTOM", -226, 19 } })
+        -- bars[2] = PresetBar({ perRow = 3, pos = { "BOTTOM", 226, 19 } })
+        bars[5] = PresetBar({ pos = { "BOTTOM", 0, 25 } })
+        bars[3] = PresetBar({ perRow = 3, pos = { "BOTTOM", -232, 25 } })
+        bars[2] = PresetBar({ perRow = 3, pos = { "BOTTOM", 232, 25 } })
         for i = 1, 6 do Fill(bars[i], BarDefaults(i)) end     -- arc settings etc. keep their usual values
         for i = 7, 9 do bars[i].enable = false end
     end },
@@ -694,7 +698,7 @@ SlashCmdList.FREEBARS = function(msg)
 end
 
 -- Free UI layout: the "Free UI" bars in a profile of the same name, at the places of this screen's layout
--- (keys AB:bar1..6); bar 5 stands as tall as the chat beside it.
+-- (keys AB:bar1..6).
 local LFL = LibStub("LibFreeLayout-1.0", true)
 if LFL and LFL.RegisterApplier then
     LFL:RegisterApplier(ADDON, function(layout)
@@ -706,10 +710,7 @@ if LFL and LFL.RegisterApplier then
             local e = layout["AB:bar" .. i]
             if e and bars[i] then
                 bars[i].pos = { e.point, e.x, e.y }
-                if i == 5 then
-                    local sp = bars[5].spacing or 1
-                    bars[5].size = math.max(16, math.floor((e.h - 7 * sp) / 8))
-                end
+                -- 1.5.0: bar 5 stood upright as tall as the chat (8 buttons sized from e.h); 1.5.1: a row of 12 like bar 4
             end
         end
         if ns.UpdateAll then ns.UpdateAll() end
