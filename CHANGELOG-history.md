@@ -2,6 +2,27 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.5.2
+
+- **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
+- **Windows in combat**: the options window closes when a fight starts and opens again when it ends (open in a fight, it could not be closed and Escape only emptied it).
+- **Unlock all**: this addon's move mode now also opens and closes with Free Hub's "Unlock all frames" button (or /free unlock, /free lock); its own unlock stays as before.
+
+## Free Bars 1.5.1
+
+- **Free UI bars**: bar 5 is now a fourth row of 12 under bar 4 (it stood upright beside the chat); bars 3 and 2 line up with the four rows, top and bottom, a little further from the centre. Apply again with `/fb preset freeui` or Free UI's setup.
+
+## Free Bars 1.5.0
+
+- **Options window**: the bar cards stay on top, with a side list under them (size and layout, grid and arc, look, texts; general pages for the General card); one column, every control aligned.
+- Profiles: a character whose realm the game never gives (seen on this server) keeps its own profile; the Free UI layout could land on a profile shared by such characters.
+- **Key binding mode**: `/fb kb` or "Bind keys on the bars" in the options. Hover a button and press a key (Shift, Ctrl, Alt, mouse buttons and the wheel work too); Esc clears the button. Done saves, Cancel puts everything back.
+- **Free UI bars** preset: three rows at the bottom centre, two 3 x 4 grids beside them, an upright bar (`/fb preset freeui`); same action pages as ElvUI, so spells stay on their keys. Free UI puts the bars of its layout in place in one go.
+- Flat style: the red auto-attack flash and the other glows of the game now fit the button (they stood out past it).
+- Blizzard style: the button frame, mask and glows now fit buttons of any size (they stood off to one side on buttons smaller or bigger than the game's).
+- "Reload to apply" works again on WoW Forever (the game no longer lets addons reload the interface directly).
+- Shared libraries updated.
+
 ## Free Bars 1.5.1
 
 - **Free UI bars**: bar 5 is now a fourth row of 12 under bar 4 (it stood upright beside the chat); bars 3 and 2 line up with the four rows, top and bottom, a little further from the centre. Apply again with `/fb preset freeui` or Free UI's setup.
