@@ -466,6 +466,20 @@ local function HideBlizzard()
         f:SetAlpha(0)
         if f.EnableMouse then pcall(f.EnableMouse, f, false) end
         hooksecurefunc(f, "SetAlpha", function(self, a) if a ~= 0 then self:SetAlpha(0) end end)
+        -- 1.5.4: the game turns the mouse back on for its buttons (grid, Edit Mode...): invisible buttons then took
+        -- the hover and showed their tooltip over our bars. Turned off again at once (out of combat) or after it.
+        for _, m in ipairs({ "EnableMouse", "SetMouseMotionEnabled", "SetMouseClickEnabled" }) do
+            if f[m] then
+                hooksecurefunc(f, m, function(self, on)
+                    if on then
+                        if InCombatLockdown() then ns.blizzMousePending = true
+                        else pcall(self.EnableMouse, self, false) end
+                    end
+                end)
+            end
+        end
+        ns.blizzHiddenFrames = ns.blizzHiddenFrames or {}
+        ns.blizzHiddenFrames[#ns.blizzHiddenFrames + 1] = f
     end
     for f in pairs(hiddenSet) do Invisible(f) end
     for _, prefix in ipairs(BLIZZ_BUTTONS) do
@@ -473,6 +487,15 @@ local function HideBlizzard()
             local btn = _G[prefix .. b]
             if btn then Invisible(btn) end
         end
+    end
+end
+-- 1.5.4: mouse off again on every hidden game bar and button (after a fight, after Edit Mode, grid shown...)
+function ns.BlizzMouseOff()
+    if InCombatLockdown() then ns.blizzMousePending = true; return end
+    ns.blizzMousePending = false
+    for _, f in ipairs(ns.blizzHiddenFrames or {}) do
+        local on = (f.IsMouseEnabled and f:IsMouseEnabled()) or (f.IsMouseMotionEnabled and f:IsMouseMotionEnabled())
+        if on then pcall(f.EnableMouse, f, false) end
     end
 end
 
@@ -645,10 +668,12 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- 06/12: a /reload in combat skipped hiding the game's bars; do it now
         if ns.Global().hideBlizzard and not blizzHidden then ns.Safe("hide game bars", HideBlizzard) end
+        if ns.blizzMousePending then ns.Safe("game bars mouse", ns.BlizzMouseOff) end
         if pending then pending = false; ns.UpdateAll(); ns.UpdateBindings(true) end   -- force: a refused write is redone
     elseif event == "UPDATE_BINDINGS" then
         ns.UpdateBindings()
     elseif event == "PLAYER_ENTERING_WORLD" then
+        if ns.blizzHiddenFrames and C_Timer then C_Timer.After(1, function() ns.Safe("game bars mouse", ns.BlizzMouseOff) end) end
         -- vehicle / override indexes are known for sure now
         if not ns.Global().paging and not InCombatLockdown() and bars[1] then
             RegisterStateDriver(bars[1], "page", ns.DefaultPaging())
@@ -657,8 +682,15 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         ns.dragging = true
     elseif event == "ACTIONBAR_HIDEGRID" then
         ns.dragging = nil
+        if ns.blizzHiddenFrames then ns.Safe("game bars mouse", ns.BlizzMouseOff) end
     end
 end)
+-- 1.5.4: leaving Edit Mode re-shows the game's bars with their mouse on: turn it off again
+if EventRegistry and EventRegistry.RegisterCallback then
+    pcall(EventRegistry.RegisterCallback, EventRegistry, "EditMode.Exit", function()
+        if ns.blizzHiddenFrames and C_Timer then C_Timer.After(0.2, function() ns.Safe("game bars mouse", ns.BlizzMouseOff) end) end
+    end, "FreeBars")
+end
 
 -- ------------------------------------------------------------ presets
 -- "Free UI": the bars of the Free UI layout (pixel-perfect scale). Each bar keeps the action page it shows in
