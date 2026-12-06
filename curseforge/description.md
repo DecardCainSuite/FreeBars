@@ -29,7 +29,8 @@ Action bars for WoW Forever, laid out exactly the way you want: up to **9 bars**
 - **Grid or arc**: buttons per row, or an arc with its radius, how much of the circle (50 = half circle, 100 = full circle), rotation and reverse order.
 - **Per bar**: button size and height, spacing, scale, backdrop, opacity, fade out with show on mouseover, show empty buttons, **empty button colour**, key binding / macro / count texts, and a visibility condition (macro syntax, e.g. `[petbattle] hide; show`).
 - **Paging** of bar 1 for forms, stances, stealth, vehicle and possession (automatic per class, or your own condition).
-- **Flat or Blizzard style**, short key binding texts (`S1`, `C2`, `M4`…), range colouring, cast on key down.
+- **Flat or Blizzard style**, short key binding texts (`S1`, `C2`, `M4`…), cast on key down.
+- **Out of range**: the icon turns grey under a light red tint, so you still see which spell it is.
 - **Fonts** with a live preview in the list, and outline choice.
 - The game's own bars are hidden safely (no taint): pet and stance bars, micro menu and bags stay where they are.
 - **Unlock mode**: drag each bar, snap to other bars or to a grid, show the grid, fine-tune with the mouse wheel.
@@ -48,7 +49,7 @@ Free Bars works on its own. With **Free Hub** installed, its options open inside
 
 ## Notes
 
-- Built for WoW Forever. Changes made in combat are applied when combat ends.
+- Built for WoW Forever. Changes made in combat are applied when combat ends; after a /reload in combat your bars are ready as soon as the loading screen ends.
 - Pauses itself with a message if Bartender4, Dominos or ElvUI's action bars are active.
 - Embeds LibActionButton-1.0 (BSD licence, by Nevcairiel; licence included), renamed LibActionButton-1.0-Free.
 - Bug reports and ideas are welcome in the comments.
