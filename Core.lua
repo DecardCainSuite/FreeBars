@@ -133,6 +133,9 @@ local function ButtonConfig(i, b)
     local flags = LFM and LFM:Flags(g.outline) or (g.outline == "NONE" and "" or g.outline)
     return {
         outOfRangeColoring = g.rangeColor and "button" or "none",
+        -- 1.5.4: out of range = grey icon under a light red tint (the full red hid red icons completely)
+        desaturateOutOfRange = true,
+        colors = { range = { 1, 0.42, 0.42 }, mana = { 0.5, 0.5, 1.0 }, usable = { 1.0, 1.0, 1.0 }, notUsable = { 0.4, 0.4, 0.4 } },
         showGrid = (c.showGrid or unlocked or ns.keyBindGrid) and true or false,
         clickOnDown = g.keyDown,
         keyBoundTarget = (info.bind and b) and (info.bind .. b) or false,
@@ -205,6 +208,13 @@ local function SkinFlat(b)
     for _, k in ipairs({ "Flash", "NewActionTexture", "SpellHighlightTexture", "AutoCastable", "AutoCastOverlay" }) do
         local t = R(b, k)
         if t and t.ClearAllPoints then t:ClearAllPoints(); t:SetPoint("TOPLEFT", 1, -1); t:SetPoint("BOTTOMRIGHT", -1, 1) end
+    end
+    -- 1.5.4: the auto-attack flash: the game's red art has its own bevel and margins, so stretched on our flat icon
+    -- it stood off its edges; a flat red veil over the icon instead (the library still blinks it)
+    local fl = R(b, "Flash")
+    if fl and fl.SetTexture then
+        if fl.SetAtlas then pcall(fl.SetAtlas, fl, nil) end
+        fl:SetTexture(WHITE); fl:SetTexCoord(0, 1, 0, 1); fl:SetVertexColor(1, 0.12, 0.08, 0.35); fl:SetBlendMode("BLEND")
     end
 end
 

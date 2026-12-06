@@ -4,7 +4,7 @@
 -- in the version maintained for the current game clients (including WoW: Forever), embedded in Free Bars
 -- under its own name so it never mixes with another copy.
 local MAJOR_VERSION = "LibActionButton-1.0-Free"
-local MINOR_VERSION = 85 -- the real minor version is 166
+local MINOR_VERSION = 86 -- the real minor version is 166 (Free: 86 = out-of-range icon greyed under the tint)
 
 local LibStub = LibStub
 if not LibStub then error(MAJOR_VERSION .. " requires LibStub.") end
@@ -2428,6 +2428,9 @@ end
 function UpdateUsable(self, isUsable, notEnoughMana)
 	-- TODO: make the colors configurable
 	-- TODO: allow disabling of the whole recoloring
+	-- Free Bars: out of range can grey the icon under a lighter tint (config.desaturateOutOfRange), so it stays readable
+	local rangeGrey = self.config.desaturateOutOfRange and self.config.outOfRangeColoring == "button" and self.outOfRange and true or false
+	if self.fbRangeGrey ~= rangeGrey and not self.saturationLocked then self.icon:SetDesaturated(rangeGrey); self.fbRangeGrey = rangeGrey end
 	if self.config.outOfRangeColoring == "button" and self.outOfRange then
 		self.icon:SetVertexColor(unpack(self.config.colors.range))
 	else
@@ -2447,7 +2450,7 @@ function UpdateUsable(self, isUsable, notEnoughMana)
 	if WoWMainline and self._state_type == "action" then
 		local isLevelLinkLocked = C_LevelLink_IsActionLocked(self._state_action)
 		if not self.saturationLocked then
-			self.icon:SetDesaturated(isLevelLinkLocked)
+			self.icon:SetDesaturated(isLevelLinkLocked or rangeGrey)
 		end
 
 		if self.LevelLinkLockIcon then
