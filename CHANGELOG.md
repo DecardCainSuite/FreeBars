@@ -1,6 +1,5 @@
 ## Free Bars 1.5.4
 
-- **Invisible game buttons**: the game's hidden action buttons could take the mouse again (after Edit Mode, dragging a spell...) and show their tooltip over your bars; their mouse is now turned off again each time.
 - **Out of range**: the icon turns grey under a light red tint instead of a strong red that hid red icons completely; you can still see which spell it is.
 - **Auto attack**: its blinking red veil now covers exactly the icon (the game's red art, stretched on a flat button, stood off its edges).
 
