@@ -356,7 +356,9 @@ function ns.UpdateBar(i)
     if ns.UpdateMover then ns.UpdateMover(i) end
 end
 function ns.UpdateAll()
-    if InCombatLockdown() then pending = true; return end
+    -- 1.5.3: during the login / reload loading screen secure setup is allowed even in combat (as ElvUI and
+    -- EllesmereUI rely on); we still redo it after the fight in case the client refused part of it
+    if InCombatLockdown() then pending = true; if not ns.loginWindow then return end end
     for i = 1, ns.NUM do ns.Safe("bar " .. i, ApplyBar, i) end
     ns.UpdateBindings()
     if ns.UpdateMovers then ns.UpdateMovers() end
@@ -391,8 +393,21 @@ fader:Hide()
 
 -- ------------------------------------------------------------ key bindings
 -- bars 1-5 (and 7-9 when the game has the bindings) answer the game's own bindings; bars 6-9 also have their own CLICK lines
-function ns.UpdateBindings()
-    if InCombatLockdown() then pending = true; return end
+local bindSig   -- 1.5.3: last bindings written; writing them fires UPDATE_BINDINGS, so skip when nothing changed
+function ns.UpdateBindings(force)
+    if InCombatLockdown() then pending = true; if not ns.loginWindow then return end end
+    local parts = {}
+    for i in pairs(bars) do
+        local bind, c = ns.BARS[i].bind, ns.Bar(i)
+        parts[#parts + 1] = i .. ":" .. tostring(bind and c.enable and c.buttons or 0)
+        if bind and c.enable then
+            for b = 1, c.buttons or 0 do parts[#parts + 1] = table.concat({ GetBindingKey(bind .. b) }, ",") end
+        end
+    end
+    table.sort(parts)
+    local sig = table.concat(parts, ";")
+    if not force and sig == bindSig then return end
+    bindSig = sig
     for i, h in pairs(bars) do
         ClearOverrideBindings(h)
         local bind = ns.BARS[i].bind
@@ -601,8 +616,10 @@ ev:SetScript("OnEvent", function(self, event, arg1)
             return
         end
         for i = 1, ns.NUM do ns.Safe("create " .. i, CreateBar, i) end
+        ns.loginWindow = true
         if ns.Global().hideBlizzard then ns.Safe("hide game bars", HideBlizzard) end
         ns.UpdateAll()
+        ns.loginWindow = nil
         self:RegisterEvent("PLAYER_REGEN_ENABLED")
         self:RegisterEvent("PLAYER_REGEN_DISABLED")
         self:RegisterEvent("UPDATE_BINDINGS")
@@ -618,7 +635,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- 06/12: a /reload in combat skipped hiding the game's bars; do it now
         if ns.Global().hideBlizzard and not blizzHidden then ns.Safe("hide game bars", HideBlizzard) end
-        if pending then pending = false; ns.UpdateAll() end
+        if pending then pending = false; ns.UpdateAll(); ns.UpdateBindings(true) end   -- force: a refused write is redone
     elseif event == "UPDATE_BINDINGS" then
         ns.UpdateBindings()
     elseif event == "PLAYER_ENTERING_WORLD" then

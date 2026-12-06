@@ -1,3 +1,9 @@
+## Free Bars 1.5.3
+
+- **/reload in combat**: the bars are set up during the loading screen even in a fight (the game allows it then), instead of waiting for the end of the fight; anything the game still refused is redone when the fight ends, and the game's own bars are hidden then.
+- **Key bindings**: the bars' keys are only rewritten when a binding actually changed (writing them made the game announce a change again, every time).
+- **After a /reload in combat**: the game's own bars are hidden as soon as the fight ends.
+
 ## Free Bars 1.5.2
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
