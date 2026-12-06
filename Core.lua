@@ -616,6 +616,8 @@ ev:SetScript("OnEvent", function(self, event, arg1)
             if gridBar then gridBar:Hide() end
         end
     elseif event == "PLAYER_REGEN_ENABLED" then
+        -- 06/12: a /reload in combat skipped hiding the game's bars; do it now
+        if ns.Global().hideBlizzard and not blizzHidden then ns.Safe("hide game bars", HideBlizzard) end
         if pending then pending = false; ns.UpdateAll() end
     elseif event == "UPDATE_BINDINGS" then
         ns.UpdateBindings()
