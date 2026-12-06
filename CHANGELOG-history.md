@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.5.4
+
+- **Out of range**: the icon turns grey under a light red tint instead of a strong red that hid red icons completely; you can still see which spell it is.
+- **Auto attack**: its blinking red veil now covers exactly the icon (the game's red art, stretched on a flat button, stood off its edges).
+
 ## Free Bars 1.5.3
 
 - **/reload in combat**: the bars are set up during the loading screen even in a fight (the game allows it then), instead of waiting for the end of the fight; anything the game still refused is redone when the fight ends, and the game's own bars are hidden then.
