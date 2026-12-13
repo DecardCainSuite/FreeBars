@@ -464,7 +464,11 @@ local function HideBlizzard()
     end
     local function Invisible(f)
         f:SetAlpha(0)
-        if f.EnableMouse then pcall(f.EnableMouse, f, false) end
+        if f.EnableMouse then
+            pcall(f.EnableMouse, f, false)
+            -- the game may turn the mouse back on (a layout pass, a bar refresh): keep the bar click-through
+            hooksecurefunc(f, "EnableMouse", function(self, on) if on then pcall(self.EnableMouse, self, false) end end)
+        end
         hooksecurefunc(f, "SetAlpha", function(self, a) if a ~= 0 then self:SetAlpha(0) end end)
     end
     for f in pairs(hiddenSet) do Invisible(f) end
