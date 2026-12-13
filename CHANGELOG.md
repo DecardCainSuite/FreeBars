@@ -1,3 +1,7 @@
+## Free Bars 1.6.0
+
+- **Game bars stay click-through**: the hidden game bars no longer take the mouse back after a game refresh.
+
 ## Free Bars 1.5.4
 
 - **Out of range**: the icon turns grey under a light red tint instead of a strong red that hid red icons completely; you can still see which spell it is.
