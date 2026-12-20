@@ -116,6 +116,9 @@ local function Build()
     c:Color("Empty button colour", function() local b = Bar(); return b and b.emptyColor or { 0, 0, 0, 1 } end, function(col)
         local key = scope
         local bc = type(key) == "number" and ns.Bar(key); if not bc then return end
+        -- the picker also calls this on cancel and on a close without change: write only a real change
+        local old = bc.emptyColor or { 0, 0, 0, 1 }
+        if old[1] == col[1] and old[2] == col[2] and old[3] == col[3] and old[4] == col[4] then return end
         bc.emptyColor = col
         ns.PaintEmptyBar(key); kit:Refresh()
     end, true)
