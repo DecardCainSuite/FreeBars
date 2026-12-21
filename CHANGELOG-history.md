@@ -2,6 +2,12 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.7.0
+
+- **Sliders**: changes made while a slider is dragged are applied once per frame, so the options stay smooth.
+- **Reload in combat**: bar 1 paging is redone after a fight.
+- **Colour picker**: the empty-button colour is written only on a real change.
+
 ## Free Bars 1.5.4
 
 - **Out of range**: the icon turns grey under a light red tint instead of a strong red that hid red icons completely; you can still see which spell it is.

@@ -1,3 +1,9 @@
+## Free Bars 1.7.0
+
+- **Sliders**: changes made while a slider is dragged are applied once per frame, so the options stay smooth.
+- **Reload in combat**: bar 1 paging is redone after a fight.
+- **Colour picker**: the empty-button colour is written only on a real change.
+
 ## Free Bars 1.6.0
 
 - **Game bars stay click-through**: the hidden game bars no longer take the mouse back after a game refresh.
