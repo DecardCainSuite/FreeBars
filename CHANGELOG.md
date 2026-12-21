@@ -1,3 +1,10 @@
+## Unreleased
+
+- **Key overlay**: Meta and numpad keys are abbreviated on the key labels (same short names as the game's own labels).
+- **Spacing**: the button stride snaps to whole physical pixels, so columns and rows line up on screen.
+- **UI scale**: changing the UI scale or the display size re-lays out the bars at once.
+- **Options**: the hint of "Hide the game's action bars" says that turning it off also needs a reload.
+
 ## Free Bars 1.7.0
 
 - **Sliders**: changes made while a slider is dragged are applied once per frame, so the options stay smooth.

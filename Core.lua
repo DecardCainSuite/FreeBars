@@ -275,7 +275,9 @@ if LAB.RegisterCallback then
 end
 
 -- positions of n buttons (centre of each) for the bar's layout
-local function Positions(c)
+-- px (optional) = one physical pixel in the bar's own units: the stride (button + spacing) is rounded to it, so the
+-- columns and rows land on whole pixels (audit: spacing stride off the pixel grid). nil = no rounding.
+local function Positions(c, px)
     local n = math.max(1, math.min(12, c.buttons))
     local w = c.size
     local hgt = (c.height and c.height > 0) and c.height or c.size
@@ -296,9 +298,11 @@ local function Positions(c)
         local p = c.point or "BOTTOMLEFT"
         local sx = p:find("RIGHT") and -1 or 1
         local sy = p:find("TOP") and -1 or 1
+        local function Snap(v) return px and px > 0 and math.floor(v / px + 0.5) * px or v end
+        local stepX, stepY = Snap(w + c.spacing), Snap(hgt + c.spacing)
         for k = 0, n - 1 do
             local col, row = k % per, math.floor(k / per)
-            out[k + 1] = { sx * col * (w + c.spacing), sy * row * (hgt + c.spacing) }
+            out[k + 1] = { sx * col * stepX, sy * row * stepY }
         end
     end
     return out, w, hgt
@@ -309,7 +313,9 @@ local function ApplyBar(i)
     local h = bars[i]
     if not h then return end
     local c = ns.Bar(i)
-    local pos, w, hgt = Positions(c)
+    -- the bar frame sits under UIParent and is scaled by c.scale: one physical pixel = 1 / that effective scale
+    local es = UIParent:GetEffectiveScale() * (c.scale or 1)
+    local pos, w, hgt = Positions(c, es > 0 and 1 / es or nil)
     local minX, maxX, minY, maxY = 1e9, -1e9, 1e9, -1e9
     for _, p in ipairs(pos) do
         minX = math.min(minX, p[1]); maxX = math.max(maxX, p[1]); minY = math.min(minY, p[2]); maxY = math.max(maxY, p[2])
@@ -433,6 +439,8 @@ function ns.UpdateBindings(force)
         end
     end
 end
+-- Deliberate exception to "no globals": the game's Key Bindings screen reads these names (BINDING_NAME_*,
+-- BINDING_HEADER_*) from the global table, so they must be set there. Nothing else is written to _G.
 for _, n in ipairs({ 6, 7, 8, 9 }) do
     for b = 1, 12 do
         _G["BINDING_NAME_CLICK FreeBarsBar" .. n .. "Button" .. b .. ":LeftButton"] = "Bar " .. n .. " button " .. b
@@ -640,6 +648,10 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         self:RegisterEvent("ACTIONBAR_SHOWGRID")
         self:RegisterEvent("ACTIONBAR_HIDEGRID")
         self:RegisterEvent("PLAYER_ENTERING_WORLD")
+        -- audit: a UI scale change re-lays out the bars (positions and the pixel stride); pcall: an unknown event
+        -- is an error on this client (CLAUDE 5)
+        pcall(self.RegisterEvent, self, "UI_SCALE_CHANGED")
+        pcall(self.RegisterEvent, self, "DISPLAY_SIZE_CHANGED")
         return
     elseif event == "PLAYER_REGEN_DISABLED" then
         if unlocked then
@@ -662,6 +674,9 @@ ev:SetScript("OnEvent", function(self, event, arg1)
                 RegisterStateDriver(bars[1], "page", ns.DefaultPaging())
             end
         end
+    elseif event == "UI_SCALE_CHANGED" or event == "DISPLAY_SIZE_CHANGED" then
+        -- UpdateAll only queues the work in combat (pending), so this is safe at any time
+        if bars[1] then ns.UpdateAll() end
     elseif event == "ACTIONBAR_SHOWGRID" then
         ns.dragging = true
     elseif event == "ACTIONBAR_HIDEGRID" then
