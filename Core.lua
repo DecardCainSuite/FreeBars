@@ -654,8 +654,13 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         ns.UpdateBindings()
     elseif event == "PLAYER_ENTERING_WORLD" then
         -- vehicle / override indexes are known for sure now
-        if not ns.Global().paging and not InCombatLockdown() and bars[1] then
-            RegisterStateDriver(bars[1], "page", ns.DefaultPaging())
+        if not ns.Global().paging and bars[1] then
+            if InCombatLockdown() then
+                -- a reload in combat cannot re-register the paging now: redo it at PLAYER_REGEN_ENABLED
+                pending = true
+            else
+                RegisterStateDriver(bars[1], "page", ns.DefaultPaging())
+            end
         end
     elseif event == "ACTIONBAR_SHOWGRID" then
         ns.dragging = true
