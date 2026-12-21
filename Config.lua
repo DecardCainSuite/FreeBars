@@ -46,7 +46,14 @@ local kit = UI:New({ name = "FreeBarsOptions", title = "Free Bars", sub = "Actio
 
 local function Bar() return type(scope) == "number" and ns.Bar(scope) end
 local function BGet(k) return function() local c = Bar(); return c and c[k] end end
-local function BSet(k) return function(v) local c = Bar(); if c then c[k] = v; ns.UpdateBar(scope); kit:Refresh() end end end
+-- a slider drag fires once per step: apply the bar once per frame (the value is stored at once)
+local queued = {}
+local function QueueBar(i)
+    if queued[i] then return end
+    queued[i] = true
+    C_Timer.After(0, function() queued[i] = nil; ns.UpdateBar(i) end)
+end
+local function BSet(k) return function(v) local c = Bar(); if c then c[k] = v; QueueBar(scope); kit:Refresh() end end end
 local function GGet(k) return function() local g = ns.Global(); return g and g[k] end end
 local function GSet(k, reload) return function(v)
     local g = ns.Global(); if not g then return end
