@@ -30,11 +30,19 @@ function ns.BindCommand(i, b, bind)
 end
 
 -- pure: a short label for keys shown on the overlay ("SHIFT-Q, BUTTON4" -> "sQ, M4")
+-- Same order as the library's ShortKey table (LibActionButton, SHORT_KEYS): the NUMPAD names before "NUMPAD",
+-- so NUMPADDECIMAL reads "N." and not "N" followed by "DECIMAL" (audit 1.7.x: META and NUMPAD were shown in full)
+local SHORT = {
+    { "ALT%-", "a" }, { "CTRL%-", "c" }, { "SHIFT%-", "s" }, { "META%-", "m" },
+    { "MOUSEWHEELUP", "WU" }, { "MOUSEWHEELDOWN", "WD" }, { "BUTTON(%d)", "M%1" },
+    { "NUMPADDECIMAL", "N." }, { "NUMPADDIVIDE", "N/" }, { "NUMPADMULTIPLY", "N*" },
+    { "NUMPADMINUS", "N-" }, { "NUMPADPLUS", "N+" }, { "NUMPAD", "N" },
+}
 function ns.ShortKeys(keys)
     local out = {}
     for _, k in ipairs(keys) do
-        local s = k:gsub("ALT%-", "a"):gsub("CTRL%-", "c"):gsub("SHIFT%-", "s"):gsub("BUTTON(%d)", "M%1")
-                   :gsub("MOUSEWHEELUP", "WU"):gsub("MOUSEWHEELDOWN", "WD")
+        local s = k
+        for _, r in ipairs(SHORT) do s = s:gsub(r[1], r[2]) end
         out[#out + 1] = s
     end
     return table.concat(out, ", ")
