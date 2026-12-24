@@ -126,10 +126,26 @@ local function Justify(point)
     return point:find("LEFT") and "LEFT" or (point:find("RIGHT") and "RIGHT" or "CENTER")
 end
 
+-- Font file of the saved setting: a LibFreeMedia key, or a file path in older settings. A font this computer does
+-- not have (a key from another addon, a removed file) gives Arial Narrow: SetFont raises an error on a missing
+-- file, and that stopped the bars from being created.
+function ns.FontFile(v)
+    local isPath = type(v) == "string" and v:find("[\\/]") ~= nil
+    if not LFM then return isPath and v or "Fonts\\ARIALN.TTF" end
+    if isPath then
+        local norm = v:gsub("/", "\\"):lower()
+        for _, f in ipairs(LFM:ListFonts()) do
+            if f.path and f.path:gsub("/", "\\"):lower() == norm then return f.path end
+        end
+        if LFM:Loads(v) then return v end
+    end
+    return LFM:FontPath(v)
+end
+
 local function ButtonConfig(i, b)
     local c, g = ns.Bar(i), ns.Global()
     local info = ns.BARS[i]
-    local font = LFM and LFM:FontPath(g.font, g.font) or g.font       -- g.font: a LibFreeMedia key or an old file path
+    local font = ns.FontFile(g.font)
     local flags = LFM and LFM:Flags(g.outline) or (g.outline == "NONE" and "" or g.outline)
     return {
         outOfRangeColoring = g.rangeColor and "button" or "none",
@@ -705,7 +721,7 @@ ns.PRESETS = {
     { key = "freeui", label = "Free UI", apply = function()
         local g = ns.Global()
         g.style = "FLAT"
-        g.font, g.fontSize, g.outline = "EXPRESSWAY", 11, "OUTLINE"
+        g.font, g.fontSize, g.outline = "ARIALN", 11, "OUTLINE"
         g.hotkeyPoint, g.hotkeyX, g.hotkeyY, g.hotkeySize = "TOP", 1, -1, 11
         g.countPoint, g.countX, g.countY, g.countSize = "BOTTOM", 1, 1, 11
         g.rangeColor = true

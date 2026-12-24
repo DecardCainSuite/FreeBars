@@ -2,6 +2,15 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.7.1
+
+- **Fonts**: the bars are created even when the chosen font is not on this computer; Arial Narrow is used instead (the bars were missing after a Free UI install without ElvUI).
+- **Free UI bars**: the preset uses Arial Narrow, a font of the game.
+- **Key overlay**: Meta and numpad keys are abbreviated on the key labels (same short names as the game's own labels).
+- **Spacing**: the button stride snaps to whole physical pixels, so columns and rows line up on screen.
+- **UI scale**: changing the UI scale or the display size re-lays out the bars at once.
+- **Options**: the hint of "Hide the game's action bars" says that turning it off also needs a reload.
+
 ## Free Bars 1.7.0
 
 - **Sliders**: changes made while a slider is dragged are applied once per frame, so the options stay smooth.

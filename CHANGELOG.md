@@ -1,5 +1,7 @@
-## Unreleased
+## Free Bars 1.7.1
 
+- **Fonts**: the bars are created even when the chosen font is not on this computer; Arial Narrow is used instead (the bars were missing after a Free UI install without ElvUI).
+- **Free UI bars**: the preset uses Arial Narrow, a font of the game.
 - **Key overlay**: Meta and numpad keys are abbreviated on the key labels (same short names as the game's own labels).
 - **Spacing**: the button stride snaps to whole physical pixels, so columns and rows line up on screen.
 - **UI scale**: changing the UI scale or the display size re-lays out the bars at once.
