@@ -64,12 +64,13 @@ end end
 local function Pct(get) return function() return math.floor((get() or 0) * 100 + 0.5) end end
 local function FromPct(set) return function(v) set(v / 100) end end
 
--- fonts: the saved value is a LibFreeMedia key ("ARIALN") or, in older settings, a file path ("Fonts\\ARIALN.TTF")
+-- fonts: the saved value is a LibFreeMedia key ("ARIALN") or, in older settings, a file path ("Fonts\\ARIALN.TTF");
+-- the list shows the font really in use (Arial Narrow when the saved one is not on this computer)
 local function FontKey()
     local v = (ns.Global() or {}).font
     local LFM = LibStub("LibFreeMedia-1.0", true)
     if LFM and type(v) == "string" then
-        local norm = v:gsub("/", "\\"):lower()
+        local norm = ns.FontFile(v):gsub("/", "\\"):lower()
         for _, f in ipairs(LFM:ListFonts()) do
             if f.key == v or (f.path and f.path:gsub("/", "\\"):lower() == norm) then return f.key end
         end
