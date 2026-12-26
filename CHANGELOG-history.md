@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.7.2
+
+- **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
+
 ## Free Bars 1.7.1
 
 - **Fonts**: the bars are created even when the chosen font is not on this computer; Arial Narrow is used instead (the bars were missing after a Free UI install without ElvUI).
