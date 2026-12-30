@@ -10,7 +10,7 @@
 
 ## Gallery (title — description)
 
-1. `images/fb_1.png` — **Free Bars** — Action bars, laid out your way.
+1. `images/fb_1.png` — **Free Bars** — Up to nine action bars, laid out your way.
 2. `images/fb_2.png` — **Grid or arc** — Any number of buttons per row, or an arc around your character.
 3. `images/fb_3.png` — **Every bar, its own settings** — Size, spacing, backdrop, opacity, fade, text and visibility per bar.
 4. `images/fb_4.png` — **Unlock, drag, done** — Movers with a grid and snapping.
@@ -34,6 +34,8 @@ Action bars for WoW Forever, laid out exactly the way you want: up to **9 bars**
 - **Fonts** with a live preview in the list, and outline choice.
 - The game's own bars are hidden safely (no taint): pet and stance bars, micro menu and bags stay where they are.
 - **Unlock mode**: drag each bar, snap to other bars or to a grid, show the grid, fine-tune with the mouse wheel.
+- **Key binding mode**: `/fb kb`, then hover a button and press a key (Shift, Ctrl, Alt, mouse buttons and the wheel work too). Done saves, Cancel puts everything back.
+- **Free UI bars** in one click: four rows at the bottom centre with a 3 x 4 block on each side, spells kept on their keys.
 - **Profiles**: every character gets its own profile automatically; copy another character's, export / import.
 
 **Want more fonts?** Install [SharedMedia Additional Fonts](https://www.curseforge.com/wow/addons/shared-media-additional-fonts) (or any LibSharedMedia font pack): its fonts appear automatically in the font lists.
@@ -42,6 +44,8 @@ Action bars for WoW Forever, laid out exactly the way you want: up to **9 bars**
 
 - `/fb` — options
 - `/fb unlock` — move the bars
+- `/fb kb` — key binding mode
+- `/fb preset freeui` — the Free UI bars
 
 ## Free Hub
 
