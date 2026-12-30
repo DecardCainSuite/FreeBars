@@ -1,6 +1,7 @@
 ## Free Bars 1.7.3
 
 - **Free UI layout**: keeps the font you already use.
+- **Drop-down lists in Free Hub**: clicking a line of an open list works again.
 
 ## Free Bars 1.7.2
 
