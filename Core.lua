@@ -85,8 +85,10 @@ local function OtherBarAddon()
     for _, n in ipairs({ "Bartender4", "Dominos" }) do if loaded(n) then return n end end
     if loaded("ElvUI") then
         local pdb = ElvPrivateDB
-        local key = (UnitName("player") or "") .. " - " .. (GetRealmName() or "")
-        local pname = pdb and pdb.profileKeys and pdb.profileKeys[key]
+        -- ElvUI saves a character under "First Surname", without the realm, on this client
+        local full, realm = (LFP and LFP.FullName and LFP.FullName()) or UnitName("player") or "", GetRealmName() or ""
+        local keys = pdb and pdb.profileKeys or {}
+        local pname = keys[full .. " - " .. realm] or keys[full] or keys[(UnitName("player") or "") .. " - " .. realm]
         local p = pname and pdb.profiles and pdb.profiles[pname]
         local ab = p and p.actionbar
         if not (ab and ab.enable == false) then return "ElvUI (its action bars)" end

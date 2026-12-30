@@ -1,3 +1,7 @@
+## Free Bars 1.7.4
+
+- **With ElvUI**: when ElvUI's action bars are turned off for your character, Free Bars now sees it and shows its bars.
+
 ## Free Bars 1.7.3
 
 - **Free UI layout**: keeps the font you already use.
