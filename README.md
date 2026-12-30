@@ -14,6 +14,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="curseforge/images/fb_4.png" alt="Unlock, drag, done"><br><b>Unlock, drag, done</b><br><sub>Movers with a grid and snapping.</sub></td>
+<td width="50%" valign="top"><img src="curseforge/images/fb_5.png" alt="Key binding mode"><br><b>Key binding mode</b><br><sub>/fb kb: hover a button, press the key.</sub></td>
 </tr>
 </table>
 

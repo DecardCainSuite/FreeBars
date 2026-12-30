@@ -14,6 +14,7 @@
 2. `images/fb_2.png` — **Grid or arc** — Any number of buttons per row, or an arc around your character.
 3. `images/fb_3.png` — **Every bar, its own settings** — Size, spacing, backdrop, opacity, fade, text and visibility per bar.
 4. `images/fb_4.png` — **Unlock, drag, done** — Movers with a grid and snapping.
+5. `images/fb_5.png` — **Key binding mode** — `/fb kb`: hover a button, press the key.
 
 ---
 
