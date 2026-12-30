@@ -773,7 +773,10 @@ if LFL and LFL.RegisterApplier then
     LFL:RegisterApplier(ADDON, function(layout)
         if InCombatLockdown() then error("in combat") end
         if ns.profiles then ns.profiles:Set("Free UI", ns.profiles:Current()) end
+        -- 1.7.3: the font the player already uses stays (a font missing on this computer: see ns.FontFile)
+        local font = ns.Global().font
         ns.ApplyPreset("freeui")
+        if type(font) == "string" and font ~= "" and font:lower():gsub("/", "\\") ~= "fonts\\arialn.ttf" then ns.Global().font = font end
         local bars = ns.Profile().bars
         for i = 1, 6 do
             local e = layout["AB:bar" .. i]
