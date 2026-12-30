@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.7.3
+
+- **Free UI layout**: keeps the font you already use.
+- **Drop-down lists in Free Hub**: clicking a line of an open list works again.
+
 ## Free Bars 1.7.2
 
 - **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
