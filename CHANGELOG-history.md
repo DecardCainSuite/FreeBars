@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Bars 1.7.5
+
+- **New icon**: the whole Free suite has new icons, one object per addon in the same colours, easier to tell apart in the AddOns list and in Free Hub.
+
 ## Free Bars 1.7.4
 
 - **With ElvUI**: when ElvUI's action bars are turned off for your character, Free Bars now sees it and shows its bars.
