@@ -22,39 +22,57 @@
 
 # Free Bars
 
-Action bars for WoW Forever, laid out exactly the way you want: up to **9 bars**, each as a grid or as an **arc** around your character.
+![Three rows of buttons with an arc above them](https://raw.githubusercontent.com/DecardCainSuite/FreeBars/main/curseforge/page/bars.webp)
 
-## Features
+Up to nine action bars, in rows or in an arc around your character.
 
-- **9 bars**, 1 to 12 buttons each. Bars 1 to 6 use the game's usual action pages and key bindings; bars 7 to 9 use the extra action bars 5, 6 and 7.
-- **Grid or arc**: buttons per row, or an arc with its radius, how much of the circle (50 = half circle, 100 = full circle), rotation and reverse order.
-- **Per bar**: button size and height, spacing, scale, backdrop, opacity, fade out with show on mouseover, show empty buttons, **empty button colour**, key binding / macro / count texts, and a visibility condition (macro syntax, e.g. `[petbattle] hide; show`).
-- **Paging** of bar 1 for forms, stances, stealth, vehicle and possession (automatic per class, or your own condition).
-- **Flat or Blizzard style**, short key binding texts (`S1`, `C2`, `M4`…), cast on key down.
-- **Out of range**: the icon turns grey under a light red tint, so you still see which spell it is.
-- **Fonts** with a live preview in the list, and outline choice.
-- The game's own bars are hidden safely (no taint): pet and stance bars, micro menu and bags stay where they are.
-- **Unlock mode**: drag each bar, snap to other bars or to a grid, show the grid, fine-tune with the mouse wheel.
-- **Key binding mode**: `/fb kb`, then hover a button and press a key (Shift, Ctrl, Alt, mouse buttons and the wheel work too). Done saves, Cancel puts everything back.
-- **Free UI bars** in one click: four rows at the bottom centre with a 3 x 4 block on each side, spells kept on their keys.
-- **Profiles**: every character gets its own profile automatically; copy another character's, export / import.
+## Rows, blocks or arcs
 
-**Want more fonts?** Install [SharedMedia Additional Fonts](https://www.curseforge.com/wow/addons/shared-media-additional-fonts) (or any LibSharedMedia font pack): its fonts appear automatically in the font lists.
+Choose how many buttons go in a row, or bend the bar: half a circle, a full one, or anything between.
 
-## Commands
+![Grid and arc layouts](https://raw.githubusercontent.com/DecardCainSuite/FreeBars/main/curseforge/page/grid-arc.webp)
 
-- `/fb` — options
-- `/fb unlock` — move the bars
-- `/fb kb` — key binding mode
-- `/fb preset freeui` — the Free UI bars
+## Bind keys by hovering
 
-## Free Hub
+Type `/fb kb`, point at a button and press the key you want. Mouse buttons and the wheel work too. Cancel puts every key back.
 
-Free Bars works on its own. With **Free Hub** installed, its options open inside the hub next to the other Free addons, and a single minimap button replaces theirs.
+![Key binding mode](https://raw.githubusercontent.com/DecardCainSuite/FreeBars/main/curseforge/page/keys.webp)
 
-## Notes
+## Move them
 
-- Built for WoW Forever. Changes made in combat are applied when combat ends; after a /reload in combat your bars are ready as soon as the loading screen ends.
-- Pauses itself with a message if Bartender4, Dominos or ElvUI's action bars are active.
-- Embeds LibActionButton-1.0 (BSD licence, by Nevcairiel; licence included), renamed LibActionButton-1.0-Free.
-- Bug reports and ideas are welcome in the comments.
+`/fb unlock` lets you drag each bar. They snap to each other and to a grid.
+
+## Set each bar on its own
+
+Size, spacing, opacity, fade until you point at it, and when it shows. Bar 1 follows your stance, form or stealth.
+
+![Bending a bar into an arc](https://raw.githubusercontent.com/DecardCainSuite/FreeBars/main/curseforge/page/options.webp)
+
+The pet bar, stance bar, micro menu and bags stay the game's own. If Bartender4, Dominos or ElvUI's bars are running, Free Bars says so and stays off.
+
+Uses LibActionButton-1.0 by Nevcairiel (BSD licence).
+
+## What's new
+
+**1.7.4**
+
+- If ElvUI's bars are turned off for your character, Free Bars notices and shows its own
+
+**1.7.1**
+
+- Bars still appear when their font is missing on your computer
+- Meta and numpad keys have short labels
+- Buttons line up on exact pixels, and follow a change of interface scale at once
+
+---
+
+Found a bug, or something missing? Tell me in the comments or on [GitHub](https://github.com/DecardCainSuite/FreeBars/issues).
+
+Most windows on this page are drawn from the addon's own code, with sample data.
+
+
+## Support my work
+
+I make these addons on my own and they are free. If they are useful to you and you want to help, thank you!
+
+[![Ko-fi](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/kofi.png)](https://ko-fi.com/decardcain)[![PayPal](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/paypal.png)](https://paypal.me/flocautank)
